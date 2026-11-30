@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Resultado do Exame</h2>
+<p><strong>Aluno:</strong> {{ aluno.nome }} ({{ aluno.numero_aluno }})</p>
+<p><strong>Exame:</strong> {{ exame.titulo }}</p>
+<p><strong>Pontuação Total:</strong> <span class="badge bg-success fs-5">{{ submissao.pontuacao_total }}</span></p>
+<p><strong>Estado:</strong> {{ submissao.estado }}</p>
+<a href="{{ url_for('index') }}" class="btn btn-primary">Voltar ao Início</a>
+{% endblock %}

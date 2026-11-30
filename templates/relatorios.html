@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Relatório Geral de Notas</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID Submissão</th>
+            <th>Exame ID</th>
+            <th>Aluno ID</th>
+            <th>Data</th>
+            <th>Pontuação Total</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sub in submissoes %}
+        <tr>
+            <td>{{ sub.id }}</td>
+            <td>{{ sub.exame_id }}</td>
+            <td>{{ sub.aluno_id }}</td>
+            <td>{{ sub.data_submissao }}</td>
+            <td>{{ sub.pontuacao_total }}</td>
+            <td>{{ sub.estado }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('index') }}" class="btn btn-secondary">Voltar</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Registar Aluno</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Número do Aluno</label>
+        <input type="text" name="numero_aluno" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" name="nome" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Turma</label>
+        <input type="text" name="turma" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Registar</button>
+</form>
+{% endblock %}

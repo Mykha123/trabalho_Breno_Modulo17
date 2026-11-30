@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Criar Nova Questão</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Texto da Questão</label>
+        <textarea name="texto" class="form-control" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Tipo</label>
+        <select name="tipo" class="form-control" required>
+            <option value="multipla-escolha">Múltipla Escolha</option>
+            <option value="verdadeiro-falso">Verdadeiro/Falso</option>
+            <option value="dissertativa">Dissertativa</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Opções (Ex: A) Op1; B) Op2)</label>
+        <input type="text" name="opcoes_json" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Resposta Correta</label>
+        <input type="text" name="resposta_correta" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Dificuldade</label>
+        <select name="dificuldade" class="form-control">
+            <option value="facil">Fácil</option>
+            <option value="medio">Médio</option>
+            <option value="dificil">Difícil</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Disciplina</label>
+        <input type="text" name="disciplina" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar Questão</button>
+</form>
+{% endblock %}
