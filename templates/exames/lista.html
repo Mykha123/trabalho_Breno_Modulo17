@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>Exames</h1><a class="btn primary" href="{{ url_for('exames.novo') }}">Novo exame</a></div>
+<div class="card table-wrap"><table><thead><tr><th>Título</th><th>Data/hora</th><th>Duração</th><th>Questões</th><th>Criado por</th><th>Ações</th></tr></thead><tbody>
+{% for e in exames %}<tr><td>{{e.titulo}}</td><td>{{e.data_hora_inicio or '-'}}</td><td>{{e.duracao_minutos}} min</td><td>{{e.total_questoes}}</td><td>{{e.criado_por_nome or '-'}}</td><td><a class="btn small" href="{{url_for('exames.detalhe',exame_id=e.id)}}">Abrir</a>{% if g.user['role']=='admin' %}<form class="inline" method="post" action="{{url_for('exames.eliminar',exame_id=e.id)}}" onsubmit="return confirm('Eliminar exame?')"><button class="btn danger small">Eliminar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">Ainda não existem exames.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

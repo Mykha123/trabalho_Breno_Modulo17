@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{exame.titulo}}</h1><p>Duração prevista: {{exame.duracao_minutos}} minutos.</p><form method="post">
+{% for q in questoes %}<div class="card question"><h3>{{loop.index}}. {{q.texto}} <span class="badge">{{q.pontuacao}} pts</span></h3>
+{% if q.tipo in ['multipla_escolha','verdadeiro_falso'] %}{% for opcao in q.opcoes %}<label class="option"><input type="radio" name="q_{{q.id}}" value="{{opcao}}" required> {{opcao}}</label>{% endfor %}
+{% else %}<textarea name="q_{{q.id}}" placeholder="Escreva a resposta"></textarea>{% endif %}</div>{% endfor %}
+<button class="btn primary" onclick="return confirm('Submeter prova? Depois não poderá alterar as respostas.')">Submeter prova</button></form>
+{% endblock %}

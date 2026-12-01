@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Editar questão' if questao else 'Nova questão' }}</h1>
+<div class="card">
+<form method="post" class="form-grid">
+  <label>Texto da questão<textarea name="texto" required>{{ questao.texto if questao else '' }}</textarea></label>
+  <label>Tipo<select name="tipo" id="tipo" required>
+    {% set atual=questao.tipo if questao else 'multipla_escolha' %}
+    <option value="multipla_escolha" {{ 'selected' if atual=='multipla_escolha' }}>Múltipla escolha</option>
+    <option value="verdadeiro_falso" {{ 'selected' if atual=='verdadeiro_falso' }}>Verdadeiro/Falso</option>
+    <option value="dissertativa" {{ 'selected' if atual=='dissertativa' }}>Dissertativa</option>
+  </select></label>
+  <label>Opções (uma por linha)<textarea name="opcoes" placeholder="Opção A&#10;Opção B&#10;Opção C">{{ opcoes_text }}</textarea></label>
+  <label>Resposta correta<input name="resposta_correta" value="{{ questao.resposta_correta if questao else '' }}" placeholder="Ex.: Opção B ou Verdadeiro"></label>
+  <label>Dificuldade<select name="dificuldade">
+    {% set dif=questao.dificuldade if questao else 'media' %}
+    <option value="facil" {{ 'selected' if dif=='facil' }}>Fácil</option><option value="media" {{ 'selected' if dif=='media' }}>Média</option><option value="dificil" {{ 'selected' if dif=='dificil' }}>Difícil</option>
+  </select></label>
+  <label>Disciplina<input name="disciplina" required value="{{ questao.disciplina if questao else '' }}"></label>
+  <div><button class="btn primary">Guardar</button> <a class="btn" href="{{ url_for('questoes.lista') }}">Cancelar</a></div>
+</form>
+</div>
+{% endblock %}

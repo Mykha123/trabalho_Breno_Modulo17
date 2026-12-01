@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Editar aluno' if aluno else 'Novo aluno' }}</h1><div class="card"><form method="post" class="form-grid">
+<label>Número do aluno<input name="numero_aluno" required value="{{ aluno.numero_aluno if aluno else '' }}"></label>
+<label>Nome<input name="nome" required value="{{ aluno.nome if aluno else '' }}"></label>
+<label>Email<input name="email" type="email" required value="{{ aluno.email if aluno else '' }}"></label>
+<label>Turma<select name="turma_id"><option value="">Sem turma</option>{% for t in turmas %}<option value="{{t.id}}" {{ 'selected' if aluno and aluno.turma_id==t.id }}>{{t.nome}}</option>{% endfor %}</select></label>
+<div><button class="btn primary">Guardar</button> <a class="btn" href="{{ url_for('alunos.lista') }}">Cancelar</a></div></form></div>
+{% endblock %}

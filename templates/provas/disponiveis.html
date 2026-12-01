@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Provas de {{aluno.nome}}</h1><div class="card table-wrap"><table><thead><tr><th>Exame</th><th>Duração</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for e in exames %}<tr><td>{{e.titulo}}</td><td>{{e.duracao_minutos}} min</td><td>{{'Concluído' if e.submissao_id else 'Disponível'}}</td><td>{% if e.submissao_id %}<a class="btn small" href="{{url_for('provas.resultado',submissao_id=e.submissao_id)}}">Ver resultado</a>{% else %}<a class="btn primary small" href="{{url_for('provas.realizar',exame_id=e.id,aluno_id=aluno.id)}}">Realizar</a>{% endif %}</td></tr>{% else %}<tr><td colspan="4">Não existem exames atribuídos.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

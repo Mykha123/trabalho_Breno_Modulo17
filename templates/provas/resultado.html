@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Resultado</h1><div class="card"><h2>{{sub.titulo}}</h2><p>Aluno: <strong>{{sub.aluno_nome}}</strong></p><p class="score">Pontuação automática: {{'%.1f'|format(sub.pontuacao_total)}} / {{'%.1f'|format(sub.pontuacao_maxima)}}</p><p>Estado: {{sub.estado.replace('_',' ')}}</p>{% if sub.estado=='corrigida_parcialmente' %}<p class="muted">As questões dissertativas ficam com 0 pontos até correção manual. A nota apresentada é parcial.</p>{% endif %}</div>
+<div class="card table-wrap"><table><thead><tr><th>Questão</th><th>Resposta</th><th>Pontos</th></tr></thead><tbody>{% for r in respostas %}<tr><td>{{r.texto}}</td><td>{{r.resposta_dada or '-'}}</td><td>{{r.pontuacao_atribuida}} / {{r.pontuacao_max}}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

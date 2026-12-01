@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Relatórios</h1><div class="card table-wrap"><h2>Notas por aluno</h2><table><thead><tr><th>N.º</th><th>Aluno</th><th>Exame</th><th>Nota</th><th>Estado</th><th>Data</th></tr></thead><tbody>{% for r in por_aluno %}<tr><td>{{r.numero_aluno}}</td><td>{{r.nome}}</td><td>{{r.titulo}}</td><td>{{r.pontuacao_total}} / {{r.pontuacao_maxima}}</td><td>{{r.estado.replace('_',' ')}}</td><td>{{r.data_submissao}}</td></tr>{% else %}<tr><td colspan="6">Sem resultados.</td></tr>{% endfor %}</tbody></table></div>
+<div class="card table-wrap"><h2>Resumo por exame</h2><table><thead><tr><th>Exame</th><th>Submissões</th><th>Média automática</th></tr></thead><tbody>{% for r in por_exame %}<tr><td>{{r.titulo}}</td><td>{{r.total_submissoes}}</td><td>{{r.media_percentual if r.media_percentual is not none else '-'}}{% if r.media_percentual is not none %}%{% endif %}</td></tr>{% else %}<tr><td colspan="3">Sem exames.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card narrow"><h1>Modo aluno</h1><p>Introduza o número de aluno para consultar as provas disponíveis.</p><form method="post" class="form-grid"><label>Número do aluno<input name="numero_aluno" required></label><button class="btn primary">Continuar</button></form>{% if not g.user %}<p><a href="{{url_for('auth.login')}}">Área de gestão</a></p>{% endif %}</div>
+{% endblock %}

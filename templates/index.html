@@ -1,28 +1,16 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 {% block content %}
-<div class="row">
-    <div class="col-md-12">
-        <h2>Painel Principal (Papel atual: <span class="text-primary">{{ role }}</span>)</h2>
-        <hr>
-        {% if role == 'admin' %}
-        <div class="mb-3">
-            <a href="{{ url_for('criar_questao') }}" class="btn btn-primary">Nova Questão</a>
-            <a href="{{ url_for('criar_exame') }}" class="btn btn-success">Novo Exame</a>
-            <a href="{{ url_for('criar_aluno') }}" class="btn btn-secondary">Registar Aluno</a>
-        </div>
-        {% endif %}
-
-        <h3>Exames Disponíveis</h3>
-        <ul class="list-group mb-4">
-            {% for exame in exames %}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    {{ exame.titulo }} (Início: {{ exame.data_hora_inicio }})
-                    <a href="{{ url_for('realizar_exame', exame_id=exame.id) }}" class="btn btn-sm btn-outline-primary">Realizar prova</a>
-                </li>
-            {% else %}
-                <li class="list-group-item">Nenhum exame registado.</li>
-            {% endfor %}
-        </ul>
-    </div>
+<h1>Painel principal</h1>
+<p class="muted">Sessão: {{ g.user['username'] }} ({{ g.user['role'] }})</p>
+<div class="stats">
+  <div class="stat"><strong>{{ stats.questoes }}</strong><span>Questões</span></div>
+  <div class="stat"><strong>{{ stats.exames }}</strong><span>Exames</span></div>
+  <div class="stat"><strong>{{ stats.alunos }}</strong><span>Alunos</span></div>
+  <div class="stat"><strong>{{ stats.submissoes }}</strong><span>Submissões</span></div>
+</div>
+<div class="actions">
+  <a class="btn primary" href="{{ url_for('questoes.nova') }}">Nova questão</a>
+  <a class="btn" href="{{ url_for('exames.novo') }}">Novo exame</a>
+  <a class="btn" href="{{ url_for('alunos.novo') }}">Novo aluno</a>
 </div>
 {% endblock %}

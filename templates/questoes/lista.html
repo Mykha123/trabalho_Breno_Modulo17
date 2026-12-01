@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>Questões</h1><a class="btn primary" href="{{ url_for('questoes.nova') }}">Nova questão</a></div>
+<div class="card table-wrap">
+<table>
+<thead><tr><th>ID</th><th>Texto</th><th>Tipo</th><th>Disciplina</th><th>Dificuldade</th><th>Ações</th></tr></thead>
+<tbody>
+{% for q in questoes %}
+<tr><td>{{ q.id }}</td><td>{{ q.texto }}</td><td>{{ q.tipo.replace('_',' ') }}</td><td>{{ q.disciplina }}</td><td>{{ q.dificuldade }}</td>
+<td><a class="btn small" href="{{ url_for('questoes.editar', questao_id=q.id) }}">Editar</a>
+{% if g.user['role']=='admin' %}<form method="post" action="{{ url_for('questoes.eliminar', questao_id=q.id) }}" class="inline" onsubmit="return confirm('Eliminar esta questão?')"><button class="btn danger small">Eliminar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">Ainda não existem questões.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>{{exame.titulo}}</h1><a class="btn" href="{{ url_for('exames.editar', exame_id=exame.id) }}">Editar exame</a></div><p>Duração: <strong>{{exame.duracao_minutos}} minutos</strong> | Início: {{exame.data_hora_inicio or 'não definido'}}</p>
+<div class="grid-two"><div class="card"><h2>Questões</h2><ol>{% for q in questoes %}<li>{{q.texto}} <span class="badge">{{q.pontuacao}} pts</span></li>{% else %}<li>Sem questões.</li>{% endfor %}</ol></div>
+<div class="card"><h2>Inscrever aluno</h2><form method="post" action="{{url_for('exames.inscrever',exame_id=exame.id)}}" class="form-inline"><select name="aluno_id" required><option value="">Escolher aluno</option>{% for a in alunos %}<option value="{{a.id}}">{{a.numero_aluno}} - {{a.nome}}</option>{% endfor %}</select><button class="btn primary">Inscrever</button></form>
+<h3>Inscritos</h3><ul>{% for a in inscritos %}<li>{{a.numero_aluno}} - {{a.nome}}</li>{% else %}<li>Nenhum aluno inscrito.</li>{% endfor %}</ul></div></div>
+{% endblock %}

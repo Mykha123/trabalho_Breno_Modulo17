@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Editar exame' if exame else 'Novo exame' }}</h1><div class="card"><form method="post" class="form-grid">
+<label>Título<input name="titulo" required value="{{ exame.titulo if exame else '' }}"></label>
+<label>Data e hora de início<input type="datetime-local" name="data_hora_inicio" value="{{ exame.data_hora_inicio if exame and exame.data_hora_inicio else '' }}"></label>
+<label>Duração (minutos)<input type="number" min="1" name="duracao_minutos" value="{{ exame.duracao_minutos if exame else 60 }}" required></label>
+<h2>Selecionar questões</h2><p class="muted">Marque as questões que pretende incluir e indique a pontuação.</p>
+<div class="table-wrap"><table><thead><tr><th>Usar</th><th>Questão</th><th>Tipo</th><th>Disciplina</th><th>Pontos</th></tr></thead><tbody>
+{% for q in questoes %}<tr><td><input type="checkbox" name="use_{{q.id}}" value="1" {{ 'checked' if q.id in selecionadas }}></td><td>{{q.texto}}</td><td>{{q.tipo.replace('_',' ')}}</td><td>{{q.disciplina}}</td><td><input class="points" type="number" min="0" step="0.5" name="q_{{q.id}}" value="{{ selecionadas.get(q.id, 1) }}"></td></tr>
+{% else %}<tr><td colspan="5">Crie questões antes de criar o exame.</td></tr>{% endfor %}</tbody></table></div>
+<div><button class="btn primary">{{ 'Guardar alterações' if exame else 'Criar exame' }}</button> <a class="btn" href="{{url_for('exames.lista')}}">Cancelar</a></div></form></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading-row"><h1>Alunos e turmas</h1><a class="btn primary" href="{{ url_for('alunos.novo') }}">Novo aluno</a></div>
+<div class="grid-two">
+<div class="card"><h2>Nova turma</h2><form method="post" action="{{ url_for('alunos.nova_turma') }}" class="form-inline"><input name="nome" placeholder="Ex.: 12.º GPSI" required><button class="btn">Criar</button></form>
+<h3>Turmas</h3><ul>{% for t in turmas %}<li>{{ t.nome }}</li>{% else %}<li>Nenhuma turma.</li>{% endfor %}</ul></div>
+<div class="card table-wrap"><h2>Alunos</h2><table><thead><tr><th>N.º</th><th>Nome</th><th>Email</th><th>Turma</th><th>Ações</th></tr></thead><tbody>
+{% for a in alunos %}<tr><td>{{ a.numero_aluno }}</td><td>{{ a.nome }}</td><td>{{ a.email }}</td><td>{{ a.turma_nome or '-' }}</td><td><a class="btn small" href="{{ url_for('alunos.editar', aluno_id=a.id) }}">Editar</a>{% if g.user['role']=='admin' %}<form class="inline" method="post" action="{{ url_for('alunos.eliminar', aluno_id=a.id) }}" onsubmit="return confirm('Eliminar aluno?')"><button class="btn danger small">Eliminar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">Ainda não existem alunos.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

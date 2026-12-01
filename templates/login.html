@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Iniciar sessão</h1>
+  <form method="post" class="form-grid">
+    <label>Utilizador<input name="username" required></label>
+    <label>Palavra-passe<input name="password" type="password" required></label>
+    <button class="btn primary">Entrar</button>
+  </form>
+  <p class="muted">Admin: admin / admin123 &nbsp;|&nbsp; Operador: operador / operador123</p>
+  <p><a href="{{ url_for('provas.entrada') }}">Ir para modo aluno</a></p>
+</div>
+{% endblock %}
